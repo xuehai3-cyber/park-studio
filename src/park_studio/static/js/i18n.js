@@ -1,4 +1,4 @@
-/* Park Studio ZH / EN Bilingual UI Engine (Zero-Build) */
+/* 游戏运营中控 ZH / EN Bilingual UI Engine (Zero-Build) */
 (function () {
   'use strict';
   const PS = (window.PS = window.PS || {});
@@ -99,7 +99,7 @@
     '真实作品数据待采集': 'Live Works Pending Sync',
 
     // Onboarding modal
-    '欢迎使用 Park Studio · 按需选择你真正在发的平台': 'Welcome to Park Studio · Pick Only the Platforms You Use',
+    '欢迎使用 游戏运营中控 · 按需选择你真正在发的平台': 'Welcome to 游戏运营中控 · Pick Only the Platforms You Use',
     '支持 12 个平台，但不需要全填。': '12 platforms supported — zero obligation to use them all.',
     '你平时只发 3 个或 5 个平台，就只勾那几个；没选的平台会自动隐藏，不会出现在大屏、体检或发布队列里，随时都能在「● 系统」里增减。':
       'Only publish to 3 or 5 platforms? Just check those. Unselected platforms stay cleanly hidden from your hub, health checks, and publish queue — toggle anytime in System.',
@@ -412,13 +412,13 @@
     '口播逐字稿（点「Hook」标开头 · 点行定位镜头）': 'Voiceover Transcript (Tag Hooks · Click line to focus shot)',
     '取消Hook': 'Remove Hook',
     '换动效': 'Swap Motion',
-    '上新 · Park Studio 开源迭代日志': 'Releases · Park Studio Changelog',
+    '上新 · 游戏运营中控 开源迭代日志': 'Releases · 游戏运营中控 Changelog',
     '检查更新': 'Check Updates',
     '正在检查更新…': 'Checking updates…',
     '选文件…': 'Browse…',
     '选文件夹…': 'Choose Folder…',
     'GitHub 仓库 ↗': 'GitHub Repo ↗',
-    'Park Studio · Standalone 全闭环引导设置': 'Park Studio · Standalone Setup Wizard',
+    '游戏运营中控 · Standalone 全闭环引导设置': '游戏运营中控 · Standalone Setup Wizard',
     '1. 选择发布平台': '1. Platforms',
     '2. 分配写稿与剪辑 Agent': '2. Writer & Cut Agents',
     '3. 一次性装齐本地依赖': '3. Local Dependencies',
@@ -569,7 +569,7 @@
     [/^(\d+) 张封面 ✓$/, '$1 covers ✓'],
     [/^成片 MP4 ✓$/, 'Rendered MP4 ✓'],
     [/^文案\.txt ✓$/, 'Copy.txt ✓'],
-    [/^Park Studio 本机运行状态、(\d+) 平台专用浏览器体检（已启用 (\d+) 家）、本地 Agent \/ 可选 API 与通知集成。$/, 'Local daemon status, $1 supported platforms ($2 active), AI engines / APIs & notifications.'],
+    [/^游戏运营中控 本机运行状态、(\d+) 平台专用浏览器体检（已启用 (\d+) 家）、本地 Agent \/ 可选 API 与通知集成。$/, 'Local daemon status, $1 supported platforms ($2 active), AI engines / APIs & notifications.'],
     [/^正在探活 (\d+) 平台…$/, 'Checking $1 platforms…'],
     [/^AI 连通测试通过：(.+)$/, 'AI connection OK: $1'],
     [/^✓ 连通成功：(.+)$/, '✓ Connected: $1'],

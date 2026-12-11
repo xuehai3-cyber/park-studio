@@ -1,4 +1,4 @@
-/* Park Studio 核心框架 v3 — Apple Liquid Glass 悬浮毛玻璃双层顶栏（中控 | 选题 | 剪辑 | 发布 | 复盘）+ 弹性滑块动效 */
+/* 游戏运营中控 核心框架 v3 — Apple Liquid Glass 悬浮毛玻璃双层顶栏（中控 | 选题 | 剪辑 | 发布 | 复盘）+ 弹性滑块动效 */
 (function () {
   'use strict';
   const PS = (window.PS = window.PS || {});
@@ -253,15 +253,12 @@
   // 六大顶层悬浮玻璃胶囊 Tab：[ 中控 | 选题 | 剪辑 | 发布 | 复盘 | 运营 ]
   const WS_LIST = [
     { key: 'hub',     name: '中控', icon: 'dashboard', def: '#dashboard' },
-    { key: 'topic',   name: '选题', icon: 'star',      def: '#source' },
-    { key: 'cut',     name: '剪辑', icon: 'film',      def: '#cut' },
-    { key: 'publish', name: '发布', icon: 'send',      def: '#pub-confirm' },
-    { key: 'review',  name: '复盘', icon: 'chart',     def: '#review' },
-    { key: 'ops',     name: '运营', icon: 'spark',     def: '#ops' },
+    { key: 'watch',   name: '官号监控', icon: 'search', def: '#watch' },
   ];
 
   function wsOf(active) {
     if (['dashboard', 'home', 'pipeline'].includes(active)) return 'hub';
+    if (active === 'watch' || active.startsWith('watch')) return 'watch';
     if (['source', 'feed', 'chai', 'pool', 'write', 'audit', 'scripts', 'done'].includes(active)) return 'topic';
     if (['cut-todo', 'cut', 'cut-done', 'materials'].includes(active)) return 'cut';
     if (['pub-todo', 'pub-pack', 'pub-confirm', 'pub-sent'].includes(active)) return 'publish';
@@ -511,7 +508,7 @@
         <header class="top-dock" id="chromeTop">
           <div class="top-dock-row">
             <div class="top-left">
-              <a class="lg-brand lg-island" href="#dashboard" title="Park Studio · Open-Source Creator OS">
+              <a class="lg-brand lg-island" href="#dashboard" title="游戏运营中控 · GameOps Console">
                 <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
                   <rect x="2" y="2" width="28" height="28" rx="8" fill="var(--cta-bg)"/>
                   <rect x="8.5" y="8.5" width="6" height="6" rx="1.8" fill="var(--cta-ink)"/>
@@ -519,7 +516,7 @@
                   <rect x="8.5" y="17.5" width="6" height="6" rx="1.8" fill="var(--cta-ink)" fill-opacity=".42"/>
                   <rect x="17.5" y="17.5" width="6" height="6" rx="1.8" fill="var(--cta-ink)" fill-opacity=".82"/>
                 </svg>
-                <b>Park Studio</b>
+                <b>游戏运营中控</b>
               </a>
             </div>
 
@@ -1038,7 +1035,7 @@
     };
 
     PS.modal({
-      title: 'Park Studio · Standalone 全闭环引导设置',
+      title: '游戏运营中控 · Standalone 全闭环引导设置',
       wide: true,
       body: `<div class="stack" id="obBodyHost">${stepBody()}</div>`,
       foot: `<button class="btn" id="obSkip">稍后再说</button><span class="grow"></span><button class="btn" id="obPrev" style="display:none">上一步</button><button class="btn primary" id="obNext">下一步：分配 Agent ›</button>`,

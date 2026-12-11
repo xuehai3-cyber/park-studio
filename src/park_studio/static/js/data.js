@@ -1,4 +1,4 @@
-/* Park Studio 初始空态骨架（严格零假数据：全部真实数据由本地 FastAPI + SQLite + 专用 Chrome 实时驱动） */
+/* 游戏运营中控 初始空态骨架（严格零假数据：全部真实数据由本地 FastAPI + SQLite + 专用 Chrome 实时驱动） */
 (function () {
   'use strict';
   const PS = (window.PS = window.PS || {});
@@ -20,7 +20,7 @@
     return {
       meta: {
         owner: 'Creator',
-        workspaceName: 'Park Studio',
+        workspaceName: '游戏运营中控',
         version: 'v0.5.0',
         demoMode: false,
         runtimeMode: 'localhost',

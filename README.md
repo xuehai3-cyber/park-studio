@@ -1,3 +1,39 @@
+# 游戏运营中控 · GameOps Console
+
+> 基于开源项目 [zinan92/park-studio](https://github.com/zinan92/park-studio)（MIT）改造的游戏运营版本。
+> 上游能力（本地 FastAPI + SQLite + MCP + 实时看板）保留，业务方向改为**游戏官号监控**。
+
+## 当前进度（框架版）
+
+- 新增一级工作台 **官号监控**：游戏列表 → 单游戏各官号数据面板
+- 指标口径先行：粉丝规模 / 7日净增 / 30天发布 / 平均互动 / 爆款率 / 内容类型分布 / 活动节奏 / 评论情绪
+- 数据为空态，明确标注「待接入」，不伪造任何数字；接入方式见页面说明
+- 导航收敛为：中控 · 官号监控
+
+## Roadmap
+
+1. 数据接入：平台开放接口（公众号后台 / 微博开放平台 / B站开放数据）、创作中心导出、CSV 导入
+2. 按游戏横向对比：同一游戏多官号趋势、竞品同维度对照
+3. 活动日历：抓取官号活动帖，生成活动节奏时间线
+4. 评论情绪：评论采集 + 情感分类 + 高频词
+
+## 启动
+
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -e .      # Windows；macOS/Linux 用 .venv/bin/pip
+.venv/Scripts/park-studio serve --port 8792
+```
+
+打开 http://127.0.0.1:8792/ → 顶部「官号监控」。
+
+## 上游与协议
+
+- 上游：https://github.com/zinan92/park-studio （MIT License）
+- 本仓库保留 `LICENSE`，改造部分同样以 MIT 发布；上游原始文档见下方。
+
+---
+
 <div align="center">
 
 # Park Studio
