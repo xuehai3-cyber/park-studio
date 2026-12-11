@@ -255,8 +255,6 @@
     { key: 'hub',        name: '中控',     icon: 'dashboard', def: '#dashboard' },
     { key: 'watch',      name: '官号监控', icon: 'search',    def: '#watch' },
     { key: 'competitor', name: '竞品情况', icon: 'star',      def: '#competitor' },
-    { key: 'intel',      name: '版本情报', icon: 'feed',      def: '#intel' },
-    { key: 'studio',     name: '素材工坊', icon: 'film',      def: '#studio' },
     { key: 'publish',    name: '渠道发布', icon: 'send',      def: '#publish' },
     { key: 'activity',   name: '活动运营', icon: 'spark',     def: '#activity' },
     { key: 'review2',    name: '复盘',     icon: 'chart',     def: '#review2' },
@@ -266,7 +264,7 @@
     if (['dashboard', 'home', 'pipeline'].includes(active)) return 'hub';
     if (active === 'watch' || active.startsWith('watch')) return 'watch';
     if (active === 'competitor' || active.startsWith('competitor')) return 'competitor';
-    if (['intel', 'studio', 'publish', 'activity', 'review2'].includes(active)) return active;
+    if (['publish', 'activity', 'review2'].includes(active)) return active;
     if (['source', 'feed', 'chai', 'pool', 'write', 'audit', 'scripts', 'done'].includes(active)) return 'topic';
     if (['cut-todo', 'cut', 'cut-done', 'materials'].includes(active)) return 'cut';
     if (['pub-todo', 'pub-pack', 'pub-confirm', 'pub-sent'].includes(active)) return 'publish';
@@ -359,11 +357,7 @@
       ];
     }
     return [
-      { id: 'settings', label: '系统',     href: '#settings', on: active === 'settings' },
-      { id: 'position', label: '我的定位', href: '#position', on: active === 'position' },
-      { id: 'site',     label: '个人网站', href: '#site',     on: active === 'site' },
-      { id: 'kb',       label: '知识库',   href: '#kb',       on: active === 'kb', count: kbN || '' },
-      { id: 'releases', label: '上新',     href: '#releases', on: active === 'releases' },
+      { id: 'settings', label: '系统', href: '#settings', on: active === 'settings' },
     ];
   }
 
@@ -585,15 +579,8 @@
       const onlineN = PS.activePlats().filter(p => PS.S.platformStatus[p]?.state === 'ok').length;
       const activeN = PS.activePlats().length;
       host.insertAdjacentHTML('beforeend', `<div class="lg-menu" role="menu">
-        <div class="rp-lbl">系统与创作者中枢</div>
+        <div class="rp-lbl">系统</div>
         <a href="#settings">${PS.icon('sliders', 'sm')}系统与体检 <span class="sub" style="margin-left:auto;font-size:11px">${onlineN}/${activeN}</span></a>
-        <a href="#position">${PS.icon('star', 'sm')}我的定位</a>
-        <a href="#clients">${PS.icon('users', 'sm')}咨询客户 ${(PS.S.clients || []).length ? `<span class="sub" style="margin-left:auto;font-size:11px">${PS.S.clients.length}</span>` : ''}</a>
-        <a href="#site">${PS.icon('globe', 'sm')}个人网站</a>
-        <a href="#kb">${PS.icon('book', 'sm')}知识库（Obsidian）</a>
-        <a href="#materials">${PS.icon('layers', 'sm')}视觉素材库</a>
-        <a href="#releases">${PS.icon('spark', 'sm')}上新 · 版本动态 <span class="pill accent" style="margin-left:auto">v0.5.1</span></a>
-        <button type="button" id="openNotifBtn">${PS.icon('bell', 'sm')}通知中心 ${unread ? `<span class="pill warn" style="margin-left:auto">${unread}</span>` : ''}</button>
         <div class="rp-sep"></div>
         <button type="button" id="langToggleMenu">🌐 ${PS.lang === 'en' ? '切换为简体中文' : 'Switch to English'}</button>
         <button type="button" id="themeToggleMenu">◐ 切换深浅外观</button>

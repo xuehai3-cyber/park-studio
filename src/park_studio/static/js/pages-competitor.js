@@ -72,6 +72,12 @@
               <p class="sub">按游戏查看竞品的新闻与各渠道官号动态。先搭框架，数据接入后填充。</p></div>
             <a class="btn s" href="#" onclick="PS.toast('添加竞品：后续接入游戏配置');return false;">＋ 添加竞品游戏</a>
           </div>
+          <div class="cmp-panel" style="margin-bottom:16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+            <span style="font-size:13px">每日检测：<b style="color:var(--sub,#9aa3ad)">待接入</b></span>
+            <span style="font-size:13px">今日新增：<b style="color:var(--sub,#9aa3ad)">— 条</b></span>
+            <span style="font-size:13px">上次检查：<b style="color:var(--sub,#9aa3ad)">—</b></span>
+            <span class="sub" style="font-size:12px">有新增就贴进列表，没有就保留之前的（不空页）</span>
+          </div>
           ${GAMES.length ? `<div class="cmp-grid">${cards}</div>` :
             `<div class="cmp-panel"><div class="cmp-empty">还没有竞品游戏。点右上角「添加竞品游戏」，填游戏名与官方渠道即可开始监控。</div></div>`}
           <div class="cmp-panel" style="margin-top:16px">
