@@ -1,2 +1,0 @@
-[console_scripts]
-park-studio = park_studio.server:main
