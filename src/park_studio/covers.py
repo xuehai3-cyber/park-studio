@@ -165,6 +165,8 @@ def score_frames_vision(paths: list[Path]) -> dict[Path, float]:
             ["swift", str(FACE_QUALITY_SWIFT), *(str(p) for p in paths)],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=90,
             check=False,
         )

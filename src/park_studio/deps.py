@@ -156,6 +156,8 @@ def install_deps(targets: list[str] | None = None, *, log: Callable[[str], None]
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             env=env,
         )
         assert proc.stdout is not None

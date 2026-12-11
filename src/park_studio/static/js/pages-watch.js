@@ -1,6 +1,5 @@
-/* 官号监控 · 游戏官号数据中控（框架版）
-   一级：游戏列表；二级：单游戏各官号数据面板
-   数据先留空态，接入后填真数据 */
+/* 官号监控 · 自家官号数据（竞品见「竞品情况」）
+   内容表现表 + 周报汇总 + 类型对比；数据从各平台创作中心导出/手动贴 */
 (function () {
   'use strict';
   const PS = window.PS;
@@ -17,26 +16,6 @@
         { ch: '小红书', handle: '诛仙2手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
         { ch: 'B站', handle: '诛仙2手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
         { ch: '官网', handle: 'zx2.wanmei.com', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-      ],
-    },
-    {
-      id: 'td', name: '天涯明月刀手游', studio: '腾讯·北极光', role: '竞品',
-      note: 'P3 拆解对象', accounts: [
-        { ch: '公众号', handle: '天涯明月刀手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: '微博', handle: '@天涯明月刀手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: '抖音', handle: '天涯明月刀手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: 'TapTap', handle: '天涯明月刀手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: 'B站', handle: '天涯明月刀手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: '官网', handle: 'wuxia.qq.com', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-      ],
-    },
-    {
-      id: 'nsh', name: '逆水寒手游', studio: '网易', role: '竞品',
-      note: '同品类对照', accounts: [
-        { ch: '公众号', handle: '逆水寒手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: '微博', handle: '@逆水寒手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: '抖音', handle: '逆水寒手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
-        { ch: 'B站', handle: '逆水寒手游', fans: null, delta7: null, posts30: null, inter: null, state: '待接入' },
       ],
     },
   ];
@@ -107,7 +86,7 @@
         <div class="gw-head">
           <div>
             <h1>官号监控</h1>
-            <p class="sub">按游戏查看各官方账号的数据面板。先建框架，数据接入后自动填充。</p>
+            <p class="sub">自家官方账号的数据面板与内容表现。竞品的动态在「竞品情况」里看。</p>
           </div>
           <a class="btn s" href="#dashboard">← 返回中控</a>
         </div>
@@ -153,6 +132,19 @@
             <thead><tr><th>渠道</th><th>账号</th><th>粉丝</th><th>7日净增</th><th>30天发布</th><th>平均互动</th><th>状态</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
+        </div>
+        <div class="card" style="padding:18px 20px">
+          <b style="font-size:14px">内容表现（单帖级）</b>
+          <p class="sub" style="margin:6px 0 10px;font-size:12.5px">每条内容一行：类型 / 阅读(播放) / 互动 / 互动率 / 爆款标记。数据从各平台创作中心导出或手动贴。</p>
+          <div class="cmp-empty" style="border:1px dashed #ddd;border-radius:12px;padding:26px 16px;text-align:center;color:#9b9386;background:#fffdf9">
+            还没有内容记录。接入后自动汇总：<b>周报</b>（本周发布数/总互动/最佳最差一条）与<b>类型对比</b>（哪类帖子互动高）。
+          </div>
+          <div class="gw-defs" style="margin-top:14px">
+            <div class="gw-def"><b>周报汇总</b><p>本周发布数 · 总互动 · 平均互动 · 新增粉丝 · 最佳/最差一条，一键导出</p></div>
+            <div class="gw-def"><b>类型对比</b><p>爆料/活动/外观/剧情/福利 各类型互动均值对比，找高互动类型</p></div>
+            <div class="gw-def"><b>渠道对比</b><p>同一内容在公众号/微博/抖音的表现差异</p></div>
+            <div class="gw-def"><b>爆款标记</b><p>互动 ≥ 近90天同渠道均值 2 倍的帖子</p></div>
+          </div>
         </div>
         <div class="card" style="padding:18px 20px">
           <b style="font-size:14px">这个游戏要监控什么</b>

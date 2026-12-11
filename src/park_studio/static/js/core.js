@@ -252,13 +252,21 @@
 
   // 六大顶层悬浮玻璃胶囊 Tab：[ 中控 | 选题 | 剪辑 | 发布 | 复盘 | 运营 ]
   const WS_LIST = [
-    { key: 'hub',     name: '中控', icon: 'dashboard', def: '#dashboard' },
-    { key: 'watch',   name: '官号监控', icon: 'search', def: '#watch' },
+    { key: 'hub',        name: '中控',     icon: 'dashboard', def: '#dashboard' },
+    { key: 'watch',      name: '官号监控', icon: 'search',    def: '#watch' },
+    { key: 'competitor', name: '竞品情况', icon: 'star',      def: '#competitor' },
+    { key: 'intel',      name: '版本情报', icon: 'feed',      def: '#intel' },
+    { key: 'studio',     name: '素材工坊', icon: 'film',      def: '#studio' },
+    { key: 'publish',    name: '渠道发布', icon: 'send',      def: '#publish' },
+    { key: 'activity',   name: '活动运营', icon: 'spark',     def: '#activity' },
+    { key: 'review2',    name: '复盘',     icon: 'chart',     def: '#review2' },
   ];
 
   function wsOf(active) {
     if (['dashboard', 'home', 'pipeline'].includes(active)) return 'hub';
     if (active === 'watch' || active.startsWith('watch')) return 'watch';
+    if (active === 'competitor' || active.startsWith('competitor')) return 'competitor';
+    if (['intel', 'studio', 'publish', 'activity', 'review2'].includes(active)) return active;
     if (['source', 'feed', 'chai', 'pool', 'write', 'audit', 'scripts', 'done'].includes(active)) return 'topic';
     if (['cut-todo', 'cut', 'cut-done', 'materials'].includes(active)) return 'cut';
     if (['pub-todo', 'pub-pack', 'pub-confirm', 'pub-sent'].includes(active)) return 'publish';

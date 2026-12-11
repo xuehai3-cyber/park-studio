@@ -104,6 +104,8 @@ def _bring_to_front_macos(port: int) -> None:
             ["lsof", "-ti", f"tcp:{port}", "-sTCP:LISTEN"],
             stderr=subprocess.DEVNULL,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=2,
         ).strip()
         pid = out.splitlines()[0].strip() if out else ""

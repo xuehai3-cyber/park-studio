@@ -394,6 +394,8 @@ def _repo_changelog(repo_path: Path, *, days: int = 14) -> list[dict[str, Any]]:
                 ],
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=6,
                 check=False,
             )
